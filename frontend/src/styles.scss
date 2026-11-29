@@ -1,2 +1,18 @@
 * { box-sizing: border-box; }
 body { margin: 0; font-family: Inter, system-ui, sans-serif; }
+:root { color-scheme: light; }
+:root.dark-theme { color-scheme: dark; }
+.dark-theme body { background: #0f172a; color: #e2e8f0; }
+.dark-theme .shell { background: #0f172a; color: #e2e8f0; }
+.dark-theme .summary-card, .dark-theme article, .dark-theme .application-link,
+.dark-theme .history-bars, .dark-theme .card, .dark-theme .empty,
+.dark-theme .resource-card, .dark-theme .details { background: #1e293b; color: #e2e8f0; border-color: #334155; }
+.dark-theme .application-link { color: #e2e8f0; }
+.dark-theme .muted, .dark-theme small, .dark-theme .card p, .dark-theme .card small,
+.dark-theme .pod p, .dark-theme .pod-status span, .dark-theme .application p,
+.dark-theme .application small, .dark-theme .application-panel article span,
+.dark-theme .telemetry-note, .dark-theme .disk-row small { color: #94a3b8; }
+.dark-theme input, .dark-theme textarea { background: #0f172a; color: #e2e8f0; border-color: #475569; }
+.dark-theme .resource-row { border-color: #334155; }
+.dark-theme .meter { background: #334155; }
+.dark-theme .icon-placeholder { background: #1e3a5f; }
