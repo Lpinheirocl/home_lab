@@ -104,7 +104,7 @@ Aplicações instaladas ou utilizadas no Home_Lab:
 ## 🛠️ Aplicações Próprias
 
 Espaço destinado aos projetos e aplicações desenvolvidos por mim para ampliar as funcionalidades do Home_Lab.
-- [Home_Lab]()
+- [Home Lab Manager]()
 
 ## 🎯 Objetivos do Projeto
 
