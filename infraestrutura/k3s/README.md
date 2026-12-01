@@ -1,44 +1,57 @@
 ![alt text](image.png)
-# O que é K3s?
-O K3s é uma distribuição leve do Kubernetes desenvolvida pela Rancher Labs. Ele é projetado para ser simples de instalar e gerenciar, mantendo a compatibilidade com o Kubernetes original. Ele usa containerd como runtime de containers, mas também suporta Docker.
+# What is K3s?
 
-## Instalação do K3s
-Instale o K3s:
-Execute o seguinte comando no terminal
+K3s is a lightweight Kubernetes distribution developed by Rancher Labs. It is designed to be easy to install and manage while remaining compatible with upstream Kubernetes. It uses containerd as its container runtime and also supports Docker.
+
+## Install K3s
+
+Run the following command in a terminal:
+
 ```bash
 curl -sfL https://get.k3s.io | sh -
 ```
 
-## Instale o K3s com o Docker como runtime
+## Install K3s with Docker as the runtime
+
 ```bash
 curl -sfL https://get.k3s.io | sh -s - --docker
 ```
-## Instale o Docker
-https://docs.docker.com/engine/install/.
 
-## O K3s gera um arquivo de configuração do Kubernetes em /etc/rancher/k3s/k3s.yaml. Para usar o kubectl
+## Install Docker
+
+See the [Docker installation guide](https://docs.docker.com/engine/install/).
+
+## Configure kubectl
+
+K3s creates a Kubernetes configuration file at `/etc/rancher/k3s/k3s.yaml`. To use `kubectl`:
+
 ```bash
 export KUBECONFIG=/etc/rancher/k3s/k3s.yaml
 ```
 
-## Para não utilizar o modo administrador para os comandos do kubectl seguimos o passo a passo
+## Run kubectl without administrator privileges
+
 ```bash
 sudo kubectl get nodes --kubeconfig /etc/rancher/k3s/k3s.yaml
 ```
-## Cria a pasta .Kube
+
+## Create the .kube directory
+
 ```bash
 mkdir -p ~/.kube
 ```
-## torna os comandos kubectl para o usuario
+
+## Make kubectl configuration available to the user
+
 ```bash
 sudo cp /etc/rancher/k3s/k3s.yaml ~/.kube/config
 sudo chown $(id -u):$(id -g) ~/.kube/config
 ```
 
-## Ajuste para utilização do helm
+## Configure Helm access
+
 ```bash
 ls -l /home/ubuntu/.kube/config
 sudo chown ubuntu:ubuntu /home/ubuntu/.kube/config
 chmod 600 /home/ubuntu/.kube/config
 ```
-

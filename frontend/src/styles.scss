@@ -1,2 +1,31 @@
 * { box-sizing: border-box; }
 body { margin: 0; font-family: Inter, system-ui, sans-serif; }
+:root { color-scheme: light; }
+:root.dark-theme { color-scheme: dark; }
+:root.dark-theme body,
+:root.dark-theme hsm-root .shell,
+:root.dark-theme hsm-root .content { background: #000; color: #d1d5db; }
+:root.dark-theme hsm-root .summary-card,
+:root.dark-theme hsm-root article,
+:root.dark-theme hsm-root .application-link,
+:root.dark-theme hsm-root .history-bars,
+:root.dark-theme hsm-root .card,
+:root.dark-theme hsm-root .empty,
+:root.dark-theme hsm-root .resource-card,
+:root.dark-theme hsm-root .details { background: #0b0b0b; color: #d1d5db; border-color: #333; }
+:root.dark-theme hsm-root .application-link { color: #d1d5db; }
+:root.dark-theme hsm-root .muted,
+:root.dark-theme hsm-root small,
+:root.dark-theme hsm-root .card p,
+:root.dark-theme hsm-root .card small,
+:root.dark-theme hsm-root .pod p,
+:root.dark-theme hsm-root .pod-status span,
+:root.dark-theme hsm-root .application p,
+:root.dark-theme hsm-root .application small,
+:root.dark-theme hsm-root .telemetry-note,
+:root.dark-theme hsm-root .disk-row small { color: #9ca3af; }
+:root.dark-theme hsm-root input,
+:root.dark-theme hsm-root textarea { background: #111; color: #d1d5db; border-color: #444; }
+:root.dark-theme hsm-root .resource-row { border-color: #333; }
+:root.dark-theme hsm-root .meter { background: #333; }
+:root.dark-theme hsm-root .icon-placeholder { background: #1f2937; color: #d1d5db; }

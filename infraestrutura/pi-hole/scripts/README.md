@@ -1,14 +1,17 @@
-# Identificar o processo que está usando a porta 53
+# Identify the process using port 53
+
 ```bash
 sudo ss -tuln | grep :53
 ```
 
-# Para systemd-resolved
+# For systemd-resolved
+
 ```bash
 sudo systemctl stop systemd-resolved
 ```
 
-# Para dnsmasq
+# For dnsmasq
+
 ```bash
 sudo systemctl stop dnsmasq
 ```

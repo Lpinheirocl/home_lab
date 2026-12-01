@@ -1,11 +1,12 @@
 ![alt text](image-1.png)
-# [Nextcloud](https://github.com/alexta69/metube?tab=readme-ov-file) 
-Nextcloud serve para criar uma plataforma de armazenamento em nuvem, colaboração e sincronização de arquivos, oferecendo mais controle e privacidade sobre seus dados, já que pode ser hospedado em um servidor próprio.
+# [Nextcloud](https://github.com/alexta69/metube?tab=readme-ov-file)
 
-Criar as pastas
+Nextcloud provides a platform for cloud storage, collaboration, and file synchronization. It gives you more control and privacy over your data because it can be hosted on your own server.
+
+Create the directories:
+
 ```bash
 sudo mkdir -p /mnt/ssd/nextcloud-data
 sudo mkdir -p /mnt/ssd/nextcloud-db
 sudo chmod 777 /mnt/ssd/nextcloud-data /mnt/ssd/nextcloud-db
 ```
-

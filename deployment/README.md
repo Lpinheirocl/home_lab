@@ -1,26 +1,26 @@
-# Implantação no K3s
+# K3s deployment
 
-## Antes de aplicar
+## Before applying
 
-1. O workflow `.github/workflows/container-images.yml` publica as imagens no GHCR.
-2. Configure os Secrets do GitHub Actions: `RPI_HOST`, `RPI_USER`, `RPI_SSH_PORT`, `RPI_SSH_PRIVATE_KEY`, `HSM_POSTGRES_PASSWORD` e `HSM_DATABASE_URL`.
-3. Confirme que o Traefik está habilitado e que a StorageClass `local-path` existe.
-4. Confirme que o SSD está sendo usado pelo provisionador de volumes do K3s.
+1. The `.github/workflows/container-images.yml` workflow publishes images to GHCR.
+2. Configure these GitHub Actions secrets: `RPI_HOST`, `RPI_USER`, `RPI_SSH_PORT`, `RPI_SSH_PRIVATE_KEY`, `HSM_POSTGRES_PASSWORD`, and `HSM_DATABASE_URL`.
+3. Confirm that Traefik is enabled and the `local-path` StorageClass exists.
+4. Confirm that the K3s volume provisioner is using the SSD.
 
-## Construção das imagens ARM64
+## Building ARM64 images
 
-O build será executado automaticamente pelo GitHub Actions após um push nas branches configuradas. As imagens serão publicadas em:
+GitHub Actions builds images automatically after a push to the configured branches. Images are published to:
 
 ```text
 ghcr.io/lpinheirocl/home-server-manager-backend:arm64
 ghcr.io/lpinheirocl/home-server-manager-frontend:arm64
 ```
 
-Se os pacotes GHCR forem privados, será necessário criar um `imagePullSecret` no namespace e referenciá-lo nos Deployments. Para o primeiro teste, deixar os pacotes públicos simplifica o pull pelo Raspberry Pi.
+If the GHCR packages are private, create an `imagePullSecret` in the namespace and reference it in the Deployments. For the first test, making the packages public simplifies pulling them from the Raspberry Pi.
 
-## Aplicação no cluster
+## Applying to the cluster
 
-O workflow executará os comandos abaixo no Raspberry Pi:
+The workflow runs these commands on the Raspberry Pi:
 
 ```bash
 kubectl apply -k deployment/
@@ -29,8 +29,8 @@ kubectl -n home-server-manager get pods,pvc,ingress
 kubectl -n home-server-manager logs job/home-server-manager-migration
 ```
 
-O Job de migração deve terminar com `Completed` antes de validar o backend.
+The migration Job must reach `Completed` before you validate the backend.
 
-## Acesso
+## Access
 
-O Ingress usa o host `home-server-manager.local`. Para teste local, crie uma entrada DNS ou em `/etc/hosts` apontando o IP do Raspberry Pi para esse nome.
+The Ingress uses the host `home-server-manager.local`. For local testing, add a DNS or `/etc/hosts` entry that points the Raspberry Pi's IP address to this hostname.

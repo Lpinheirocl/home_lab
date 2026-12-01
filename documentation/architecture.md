@@ -1,20 +1,20 @@
-# Arquitetura atual
+# Current architecture
 
-O projeto usa Angular, FastAPI, PostgreSQL e K3s. A integração Kubernetes utiliza uma ServiceAccount com leitura dos recursos do cluster e permissão de patch somente em Deployments para reiniciar ou alterar réplicas por endpoints validados.
+The project uses Angular, FastAPI, PostgreSQL, and K3s. Kubernetes integration uses a ServiceAccount with read access to cluster resources and patch permission only on Deployments, for restarting or changing replica counts through validated endpoints.
 
 ## Backend
 
-- REST em `/api/v1` para catálogo, descoberta, Dashboard, namespaces, Pods, Deployments, Services, Ingresses, eventos, logs e métricas.
-- WebSocket `/ws/dashboard`, com atualização de Pods e telemetria a cada 30 segundos.
-- PostgreSQL para aplicações, recursos associados, eventos de operação, usuários e configurações.
-- Prometheus e Node Exporter implantados no namespace `home-server-manager`; retenção local configurada para sete dias.
-- Métricas de workloads consultadas pela API `metrics.k8s.io`, quando o Metrics Server está disponível no cluster.
+- REST API at `/api/v1` for the catalog, discovery, Dashboard, namespaces, Pods, Deployments, Services, Ingresses, events, logs, and metrics.
+- WebSocket at `/ws/dashboard`, with Pod and telemetry updates every 30 seconds.
+- PostgreSQL stores applications, associated resources, operation events, users, and settings.
+- Prometheus and Node Exporter are deployed in the `home-server-manager` namespace; local retention is set to seven days.
+- Workload metrics are queried through the `metrics.k8s.io` API when the Metrics Server is available in the cluster.
 
 ## Frontend
 
-- Dashboard de estado real do cluster e das aplicações, atividade recente e telemetria.
-- Descoberta automática periódica, filtrando aplicações já cadastradas.
-- Telas de aplicações, Pods e recursos do cluster.
-- Consulta de logs e controles de reinício e escala para aplicações associadas a Deployments.
+- Dashboard showing the current status of the cluster and applications, recent activity, and telemetry.
+- Periodic automatic discovery that filters out applications already in the catalog.
+- Pages for applications, Pods, and cluster resources.
+- Log access, restart controls, and scaling controls for applications associated with Deployments.
 
-As operações administrativas usam somente a API oficial do Kubernetes. O backend não executa comandos de shell enviados pelo navegador.
+Administrative operations use only the official Kubernetes API. The backend does not execute shell commands sent by the browser.
