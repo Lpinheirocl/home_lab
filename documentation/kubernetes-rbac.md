@@ -1,6 +1,6 @@
-# RBAC do Home Server Manager
+# Home Server Manager RBAC
 
-Os manifestos em `deployment/rbac/` concedem ao backend leitura para descoberta e monitoramento, além de `patch` restrito a Deployments para reiniciar e escalar aplicações:
+The manifests in `deployment/rbac/` grant the backend read access for discovery and monitoring, plus `patch` permission restricted to Deployments for restarting and scaling applications:
 
 - Namespaces.
 - Pods e logs.
@@ -10,9 +10,9 @@ Os manifestos em `deployment/rbac/` concedem ao backend leitura para descoberta 
 - Ingresses.
 - Métricas de Pods pela API `metrics.k8s.io`.
 
-O backend não pode criar ou remover recursos e não tem acesso a Secrets. O patch de Deployment é usado somente pelos endpoints validados de reinício e escala.
+The backend cannot create or delete resources and has no access to Secrets. Deployment patches are used only by the validated restart and scaling endpoints.
 
-Aplicação dos manifestos:
+Apply the manifests:
 
 ```bash
 kubectl apply -f deployment/namespace.yaml

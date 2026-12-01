@@ -1,9 +1,9 @@
-# Migrações
+# Migrations
 
-Executar a partir de `backend/`:
+Run from `backend/`:
 
 ```bash
 alembic upgrade head
 ```
 
-A URL do banco é configurada por `HSM_DATABASE_URL`. Nenhuma migração é executada automaticamente pela API.
+The database URL is configured through `HSM_DATABASE_URL`. The API does not run migrations automatically.

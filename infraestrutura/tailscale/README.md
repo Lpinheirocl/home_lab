@@ -1,13 +1,15 @@
 ![alt text](image.png)
 # Tailscale
-VPN para acesso de aplicações por fora da rede local
 
-# configurações Docker
+VPN for accessing applications outside the local network.
 
--   Subir cria o docker compose na maquina.
--   Alterar o "TS_AUTHKEY=TESTE" para o key gerado no Tailscale
+# Docker configuration
 
-# Configurações Serviço
-Preferi utlizar ele como serviço ja que um sistema principal que preciso pra acessar de outros lugares, se caso seguir com isso so entrar na documentação deles
+- Start Docker Compose on the machine.
+- Replace `TS_AUTHKEY=TESTE` with the key generated in Tailscale.
+
+# Service configuration
+
+I prefer to run it as a service because it is a core system I need to access from other locations. To set it up this way, follow their documentation:
 
 - https://tailscale.com/download/linux
