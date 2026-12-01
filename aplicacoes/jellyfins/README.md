@@ -1,4 +1,4 @@
+![alt text](image.png)
+# [Jellyfin](https://github.com/jellyfin/jellyfin)
 
-![alt text](image.png) 
-# [jellyfin](https://github.com/jellyfin/jellyfin) 
-Jellyfin é um Sistema de Mídia de Software Livre que coloca você no controle de gerenciar e transmitir sua mídia. É uma alternativa aos proprietários Emby e Plex, para fornecer mídia de um servidor dedicado para dispositivos de usuários finais por meio de múltiplos aplicativos. Jellyfin descende da versão 3.5.2 da Emby e foi portada para a plataforma .NET para possibilitar suporte completo multiplataforma.
+Jellyfin is a free software media system that puts you in control of managing and streaming your media. It is an alternative to the proprietary Emby and Plex platforms, delivering media from a dedicated server to end-user devices through multiple applications. Jellyfin is descended from Emby 3.5.2 and was ported to the .NET platform to enable full cross-platform support.

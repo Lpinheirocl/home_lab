@@ -1,21 +1,30 @@
 ![alt text](image-1.png)
-# Jenkis 
-## O que é?
-Jenkins é um servidor de automação de código aberto usado principalmente para integração contínua (CI) e entrega contínua (CD) no desenvolvimento de software. Ele automatiza tarefas como compilação, teste e implantação de código, facilitando a integração e entrega rápidas e eficientes de software. 
-## Instalação e configuração: 
-Tenha o Helm instalado 
+# Jenkins
 
-Primeiro pegamos o a imagem do jenkis official
+## What is it?
+
+Jenkins is an open-source automation server mainly used for continuous integration (CI) and continuous delivery (CD) in software development. It automates tasks such as building, testing, and deploying code, enabling faster and more efficient software integration and delivery.
+
+## Installation and configuration
+
+Make sure Helm is installed.
+
+First, add the official Jenkins chart repository:
+
 ```bash
 helm repo add jenkins https://charts.jenkins.io
 helm repo update
 ```
-Depois criamos uma Namespace para ter uma divisão logica e isolar os recursos
+
+Then create a namespace to logically separate and isolate the resources:
+
 ```bash
 kubectl create namespace jenkins
 ```
-Depois criamos um arquivo values.yaml para que possamos passar as configurações do jenkins
-```bash
+
+Create a `values.yaml` file to provide the Jenkins configuration:
+
+```yaml
 controller:
   admin:
     username: admin
@@ -33,8 +42,9 @@ controller:
       cpu: "1"
       memory: "1Gi"
 ```
-Apos isso isntalamos o jenkins usando o arquivo values como parametros
+
+Install Jenkins using the values file:
+
 ```bash
 helm install jenkins jenkins/jenkins -n jenkins -f values.yaml
 ```
-

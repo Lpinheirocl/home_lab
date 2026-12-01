@@ -1,0 +1,2 @@
+Você NÃO deve usar blocos de código JSON como {"name": "read_files"}.
+Você DEVE usar estritamente as tags XML do Anthropic (como <read_file><path>...</path></read_file>) para executar ferramentas.

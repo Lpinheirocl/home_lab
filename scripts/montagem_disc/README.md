@@ -1,45 +1,48 @@
-# Montagem de Disco
+# Disk mounting
 
-## 1. Verifique se o SSD é Detectado
+## 1. Check whether the SSD is detected
 
 ```bash
 lsblk
 ```
 
-## 2. Primeiro precisamos deixar o sdd acessivel
+## 2. Create a mount point for the SSD
 
 ```bash
 sudo mkdir /mnt/ssd
 ```
 
-## 3. Depois montamos o SSD
+## 3. Mount the SSD
 
 ```bash
 sudo mount /dev/sda1 /mnt/ssd
 ```
 
-## 4. Verificar UUID do SSD
+## 4. Check the SSD UUID
 
 ```bash
 sudo blkid
 ```
 
-## 5. Montagem automatica 
-incluir o valor do UUID e depois salvar, depois reiniciar a maquina
+## 5. Configure automatic mounting
+
+Add the UUID, save the file, and then restart the machine:
 
 ```bash
 sudo nano /etc/fstab
 ```
 
-## 6. Depois montamos o disco para user usar do SSD
-Montagem da pasta e depois passa os arquivos
+## 6. Move the user's files to the SSD
+
+Create the directory and move the files:
 
 ```bash
-mkdir /mnt/ssd/seu_usuario
-mv /home/seu_usuario/* /mnt/ssd/seu_usuario/
-```
-Depois criamos o link simbolico
-```bash
-ln -s /mnt/ssd/seu_usuario /home/seu_usuario
+mkdir /mnt/ssd/your_username
+mv /home/your_username/* /mnt/ssd/your_username/
 ```
 
+Then create a symbolic link:
+
+```bash
+ln -s /mnt/ssd/your_username /home/your_username
+```
